@@ -1,0 +1,15 @@
+{
+  "description": "Token Warden: finish the setup the first time the plugin runs, and again after each update.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/bootstrap.py\" 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/scripts/bootstrap.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

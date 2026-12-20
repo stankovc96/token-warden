@@ -1,0 +1,17 @@
+{
+  "name": "token-warden",
+  "owner": {
+    "name": "stankovc96"
+  },
+  "metadata": {
+    "description": "Token Warden for Claude Code",
+    "version": "0.7.0"
+  },
+  "plugins": [
+    {
+      "name": "token-warden",
+      "description": "Skill and subagents for quality-first model/effort routing. Sets up the status line, hooks and nightly learning on first run.",
+      "source": "./"
+    }
+  ]
+}

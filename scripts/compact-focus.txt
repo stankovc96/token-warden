@@ -1,0 +1,1 @@
+Compaction focus: keep decisions made, changed files with paths, failing tests and exact errors, and open TODOs. Drop file contents already read and exploratory searches.

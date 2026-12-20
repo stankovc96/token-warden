@@ -1,0 +1,45 @@
+{
+  "verified": "2026-12-17",
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "unit": "USD per million tokens (list price)",
+  "models": {
+    "haiku": {
+      "name": "Claude Haiku 5.5",
+      "id_prefix": "claude-haiku-5-5",
+      "input": 0.10, "output": 0.50, "cache_write_5m": 0.125, "cache_write_1h": 0.20, "cache_read": 0.01,
+      "note": "Prompts over 100K tokens cost 5x (input 0.50, output 2.50).",
+      "used_for": "levels 1-2 (Explore, quick)",
+      "history": []
+    },
+    "sonnet": {
+      "name": "Claude Sonnet 5.5",
+      "id_prefix": "claude-sonnet-5-5",
+      "input": 2, "output": 10, "cache_write_5m": 2.50, "cache_write_1h": 4, "cache_read": 0.10,
+      "used_for": "level 3 (builder)",
+      "history": []
+    },
+    "opus": {
+      "name": "Claude Opus 5.5",
+      "id_prefix": "claude-opus-5-5",
+      "input": 4, "output": 20, "cache_write_5m": 5, "cache_write_1h": 8, "cache_read": 0.20,
+      "used_for": "levels 3-5, main session",
+      "history": []
+    },
+    "fable": {
+      "name": "Claude Fable 5.2",
+      "id_prefix": "claude-fable-5-2",
+      "input": 8, "output": 40, "cache_write_5m": 10, "cache_write_1h": 16, "cache_read": 0.20,
+      "used_for": "level 6 (deep)",
+      "history": []
+    }
+  },
+  "known_names": [
+    "Claude Fable 5", "Claude Fable 5.1", "Claude Fable 5.2",
+    "Claude Haiku 3", "Claude Haiku 3.5", "Claude Haiku 4.5", "Claude Haiku 5.5",
+    "Claude Mythos 5", "Claude Mythos 5.1", "Claude Mythos 5.2",
+    "Claude Opus 3", "Claude Opus 4", "Claude Opus 4.1", "Claude Opus 4.5", "Claude Opus 4.6", "Claude Opus 4.7",
+    "Claude Opus 4.8", "Claude Opus 5", "Claude Opus 5.5",
+    "Claude Sonnet 3.5", "Claude Sonnet 3.7", "Claude Sonnet 4", "Claude Sonnet 4.5", "Claude Sonnet 4.6",
+    "Claude Sonnet 5", "Claude Sonnet 5.5"
+  ]
+}

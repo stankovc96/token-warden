@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="-apple-system, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="How Token Warden routes a task">
+  <style>
+    .bg{fill:#ffffff}.card{fill:#f6f7fb;stroke:#dde1e8}.t{fill:#14161a}.m{fill:#5d6470}.ln{stroke:#a9b0bc;fill:none}.ah{fill:#a9b0bc}
+    .chip{fill:#eef0f5;stroke:#dde1e8}.pill{fill:#ffffff}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#0d1117}.card{fill:#161b22;stroke:#30363d}.t{fill:#e6edf3}.m{fill:#9aa4b2}.ln{stroke:#4b5563}.ah{fill:#4b5563}
+      .chip{fill:#1c222b;stroke:#30363d}.pill{fill:#0d1117}
+    }
+    .h1{font-size:28px;font-weight:700}.sub{font-size:15px}.bt{font-size:16px;font-weight:650}.bs{font-size:12.5px}
+    .lvl{font-size:11px;font-weight:700;letter-spacing:1.4px;fill:#ffffff;opacity:.85}.ln2{font-size:17px;font-weight:700;fill:#ffffff}
+    .ex{font-size:13px}.lab{font-size:11px;letter-spacing:.6px}.ag{font-size:15px;font-weight:650}.pt{font-size:12px;font-weight:650}
+    .cost{font-size:12px}.rule{font-size:13px;font-weight:600}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c5cff"/></marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="700" rx="22"/>
+  <text class="t h1" x="40" y="54">How Token Warden routes a task</text>
+  <text class="m sub" x="40" y="82">Quality first: the cheapest model that does the job well — never cheaper than that.</text>
+
+  <!-- top flow -->
+  <g>
+    <rect class="card" x="40" y="105" width="220" height="78" rx="12"/>
+    <circle cx="68" cy="144" r="14" fill="#7c5cff"/><text x="68" y="149" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
+    <text class="t bt" x="92" y="138">Your request</text><text class="m bs" x="92" y="158">any task in Claude Code</text>
+
+    <rect class="card" x="320" y="105" width="250" height="78" rx="12"/>
+    <circle cx="348" cy="144" r="14" fill="#7c5cff"/><text x="348" y="149" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text>
+    <text class="t bt" x="372" y="138">Rate complexity</text><text class="m bs" x="372" y="158">main session · Opus 5.5 · medium</text>
+
+    <rect class="card" x="630" y="105" width="250" height="78" rx="12"/>
+    <circle cx="658" cy="144" r="14" fill="#7c5cff"/><text x="658" y="149" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text>
+    <text class="t bt" x="682" y="138">Check what's known</text><text class="m bs" x="682" y="158">learned route · graphify graph</text>
+
+    <rect class="card" x="940" y="105" width="220" height="78" rx="12"/>
+    <circle cx="968" cy="144" r="14" fill="#7c5cff"/><text x="968" y="149" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text>
+    <text class="t bt" x="992" y="138">Pick a level</text><text class="m bs" x="992" y="158">and say it in one line</text>
+
+    <line class="ln" x1="262" y1="144" x2="316" y2="144" stroke-width="2" marker-end="url(#a)"/>
+    <line class="ln" x1="572" y1="144" x2="626" y2="144" stroke-width="2" marker-end="url(#a)"/>
+    <line class="ln" x1="882" y1="144" x2="936" y2="144" stroke-width="2" marker-end="url(#a)"/>
+  </g>
+
+  <!-- fan out -->
+  <path class="ln" d="M1050,185 V204 H128 M128,204 V221 M316,204 V221 M504,204 V221 M692,204 V221 M880,204 V221 M1068,204 V221" stroke-width="2"/>
+  <g class="ah"><path d="M123,218 L128,226 L133,218 z"/><path d="M311,218 L316,226 L321,218 z"/><path d="M499,218 L504,226 L509,218 z"/><path d="M687,218 L692,226 L697,218 z"/><path d="M875,218 L880,226 L885,218 z"/><path d="M1063,218 L1068,226 L1073,218 z"/></g>
+
+  <!-- ladder: x = 40 + 188*i, width 176 -->
+  <g>
+    <rect class="card" x="40" y="227" width="176" height="230" rx="14"/>
+    <path d="M40,241 a14,14 0 0 1 14,-14 h148 a14,14 0 0 1 14,14 v44 h-176 z" fill="#12a37f"/>
+    <text class="lvl" x="56" y="250">LEVEL 1</text><text class="ln2" x="56" y="274">Mechanical</text>
+    <text class="m ex" x="56" y="312">search · read files</text><text class="m ex" x="56" y="330">logs · extract data</text>
+    <text class="m lab" x="56" y="366">RUNS ON</text><text class="t ag" x="56" y="386">Explore agent</text>
+    <rect class="pill" x="56" y="398" width="112" height="26" rx="13" stroke="#12a37f" stroke-width="1.5"/><text class="pt" x="112" y="415" text-anchor="middle" fill="#12a37f">Haiku · low</text>
+    <text class="m cost" x="56" y="444">price 1×</text>
+  </g>
+  <g>
+    <rect class="card" x="228" y="227" width="176" height="230" rx="14"/>
+    <path d="M228,241 a14,14 0 0 1 14,-14 h148 a14,14 0 0 1 14,14 v44 h-176 z" fill="#12a37f"/>
+    <text class="lvl" x="244" y="250">LEVEL 2</text><text class="ln2" x="244" y="274">Simple edit</text>
+    <text class="m ex" x="244" y="312">rename · formatting</text><text class="m ex" x="244" y="330">boilerplate, exact spec</text>
+    <text class="m lab" x="244" y="366">RUNS ON</text><text class="t ag" x="244" y="386">quick agent</text>
+    <rect class="pill" x="244" y="398" width="112" height="26" rx="13" stroke="#12a37f" stroke-width="1.5"/><text class="pt" x="300" y="415" text-anchor="middle" fill="#12a37f">Haiku · low</text>
+    <text class="m cost" x="244" y="444">price 1×</text>
+  </g>
+  <g>
+    <rect class="card" x="416" y="227" width="176" height="230" rx="14"/>
+    <path d="M416,241 a14,14 0 0 1 14,-14 h148 a14,14 0 0 1 14,14 v44 h-176 z" fill="#3b82f6"/>
+    <text class="lvl" x="432" y="250">LEVEL 3</text><text class="ln2" x="432" y="274">Well-scoped</text>
+    <text class="m ex" x="432" y="312">agreed plan · tests</text><text class="m ex" x="432" y="330">contained refactor</text>
+    <text class="m lab" x="432" y="366">RUNS ON</text><text class="t ag" x="432" y="386">main or builder</text>
+    <rect class="pill" x="432" y="398" width="144" height="26" rx="13" stroke="#3b82f6" stroke-width="1.5"/><text class="pt" x="504" y="415" text-anchor="middle" fill="#3b82f6">Opus med / Sonnet</text>
+    <text class="m cost" x="432" y="444">price 20–40×</text>
+  </g>
+  <g>
+    <rect class="card" x="604" y="227" width="176" height="230" rx="14" stroke="#7c5cff" stroke-width="2"/>
+    <path d="M604,241 a14,14 0 0 1 14,-14 h148 a14,14 0 0 1 14,14 v44 h-176 z" fill="#7c5cff"/>
+    <text class="lvl" x="620" y="250">LEVEL 4 · DEFAULT</text><text class="ln2" x="620" y="274">Normal work</text>
+    <text class="m ex" x="620" y="312">features · bug fixes</text><text class="m ex" x="620" y="330">needs judgement</text>
+    <text class="m lab" x="620" y="366">RUNS ON</text><text class="t ag" x="620" y="386">main session</text>
+    <rect class="pill" x="620" y="398" width="120" height="26" rx="13" stroke="#7c5cff" stroke-width="1.5"/><text class="pt" x="680" y="415" text-anchor="middle" fill="#7c5cff">Opus · medium</text>
+    <text class="m cost" x="620" y="444">price 40×</text>
+  </g>
+  <g>
+    <rect class="card" x="792" y="227" width="176" height="230" rx="14"/>
+    <path d="M792,241 a14,14 0 0 1 14,-14 h148 a14,14 0 0 1 14,14 v44 h-176 z" fill="#5b3fd9"/>
+    <text class="lvl" x="808" y="250">LEVEL 5</text><text class="ln2" x="808" y="274">Hard</text>
+    <text class="m ex" x="808" y="312">unclear bug · security</text><text class="m ex" x="808" y="330">concurrency · design</text>
+    <text class="m lab" x="808" y="366">RUNS ON</text><text class="t ag" x="808" y="386">main or architect</text>
+    <rect class="pill" x="808" y="398" width="104" height="26" rx="13" stroke="#5b3fd9" stroke-width="1.5"/><text class="pt" x="860" y="415" text-anchor="middle" fill="#7c5cff">Opus · high</text>
+    <text class="m cost" x="808" y="444">price 40× + thinking</text>
+  </g>
+  <g>
+    <rect class="card" x="980" y="227" width="176" height="230" rx="14"/>
+    <path d="M980,241 a14,14 0 0 1 14,-14 h148 a14,14 0 0 1 14,14 v44 h-176 z" fill="#d97706"/>
+    <text class="lvl" x="996" y="250">LEVEL 6</text><text class="ln2" x="996" y="274">Hardest</text>
+    <text class="m ex" x="996" y="312">Opus high failed twice</text><text class="m ex" x="996" y="330">deep reasoning</text>
+    <text class="m lab" x="996" y="366">RUNS ON</text><text class="t ag" x="996" y="386">deep agent</text>
+    <rect class="pill" x="996" y="398" width="104" height="26" rx="13" stroke="#d97706" stroke-width="1.5"/><text class="pt" x="1048" y="415" text-anchor="middle" fill="#d97706">Fable · high</text>
+    <text class="m cost" x="996" y="444">price 80× · sparingly</text>
+  </g>
+
+  <!-- fan in -->
+  <path class="ln" d="M128,459 V496 M316,459 V496 M504,459 V496 M692,459 V496 M880,459 V496 M1068,459 V496 M128,496 H1068 M210,496 V520" stroke-width="2"/>
+  <path class="ah" d="M205,517 L210,525 L215,517 z"/>
+
+  <!-- bottom flow -->
+  <g>
+    <rect class="card" x="40" y="526" width="340" height="78" rx="12"/>
+    <circle cx="68" cy="565" r="14" fill="#7c5cff"/><text x="68" y="570" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">5</text>
+    <text class="t bt" x="92" y="559">Verify the result</text><text class="m bs" x="92" y="579">Opus checks everything Haiku returns</text>
+
+    <rect class="card" x="430" y="526" width="340" height="78" rx="12"/>
+    <circle cx="458" cy="565" r="14" fill="#7c5cff"/><text x="458" y="570" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">6</text>
+    <text class="t bt" x="482" y="559">Log quality 1–5 and time</text><text class="m bs" x="482" y="579">task.py · your "good / bad" overrides it</text>
+
+    <rect class="card" x="820" y="526" width="340" height="78" rx="12"/>
+    <circle cx="848" cy="565" r="14" fill="#7c5cff"/><text x="848" y="570" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">7</text>
+    <text class="t bt" x="872" y="559">Learn every night</text><text class="m bs" x="872" y="579">better route per task type → step 3</text>
+
+    <line class="ln" x1="382" y1="565" x2="426" y2="565" stroke-width="2" marker-end="url(#a)"/>
+    <line class="ln" x1="772" y1="565" x2="816" y2="565" stroke-width="2" marker-end="url(#a)"/>
+  </g>
+  <!-- learning loop back to step 3/4 -->
+  <path d="M1162,565 H1180 V144 H1164" fill="none" stroke="#7c5cff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#av)"/>
+
+  <!-- rules -->
+  <g>
+    <rect class="chip" x="40" y="632" width="300" height="38" rx="19"/><text class="t rule" x="190" y="656" text-anchor="middle">Unsure? Take the higher level.</text>
+    <rect class="chip" x="356" y="632" width="330" height="38" rx="19"/><text class="t rule" x="521" y="656" text-anchor="middle">Weak result? Go one level up.</text>
+    <rect class="chip" x="702" y="632" width="458" height="38" rx="19"/><text class="t rule" x="931" y="656" text-anchor="middle">Haiku never has the last word — design and answers stay on Opus.</text>
+  </g>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="-apple-system, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Token Warden control loop: sense (status line or desktop usage import, usage hook, task log, transcripts), record, learn, act (routing, advice, switch guard, reports and savings); feature switches, model prices, skill catalogue and privacy">
+  <style>
+    .bg{fill:#ffffff}.card{fill:#f6f7fb;stroke:#dde1e8}.t{fill:#14161a}.m{fill:#5d6470}.ln{stroke:#a9b0bc;fill:none}.ah{fill:#a9b0bc}
+    .chip{fill:#ffffff;stroke:#dde1e8}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#0d1117}.card{fill:#161b22;stroke:#30363d}.t{fill:#e6edf3}.m{fill:#9aa4b2}.ln{stroke:#4b5563}.ah{fill:#4b5563}
+      .chip{fill:#0d1117;stroke:#30363d}
+    }
+    .h1{font-size:28px;font-weight:700}.sub{font-size:15px}.hd{font-size:12.5px;font-weight:700;letter-spacing:1.6px;fill:#fff}
+    .bt{font-size:15px;font-weight:650}.bs{font-size:12.5px}.big{font-size:18px;font-weight:700}.mono{font-family:ui-monospace,'Cascadia Code',Consolas,monospace;font-size:11.5px}
+    .ct{font-size:12.5px}.pl{font-size:11px;font-weight:700;fill:#fff;letter-spacing:.6px}.rl{font-size:13.5px;font-weight:650}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c5cff"/></marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e0861a"/></marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="800" rx="22"/>
+  <text class="t h1" x="40" y="54">The control loop</text>
+  <text class="m sub" x="40" y="82">Everything runs locally. Sensors and learning use plain Python and SQL — zero tokens.</text>
+
+  <!-- column headers -->
+  <rect x="40" y="106" width="250" height="32" rx="16" fill="#12a37f"/><text class="hd" x="165" y="127" text-anchor="middle">1 · SENSE</text>
+  <rect x="330" y="106" width="250" height="32" rx="16" fill="#3b82f6"/><text class="hd" x="455" y="127" text-anchor="middle">2 · RECORD</text>
+  <rect x="620" y="106" width="250" height="32" rx="16" fill="#7c5cff"/><text class="hd" x="745" y="127" text-anchor="middle">3 · LEARN</text>
+  <rect x="910" y="106" width="250" height="32" rx="16" fill="#e0861a"/><text class="hd" x="1035" y="127" text-anchor="middle">4 · ACT</text>
+
+  <!-- SENSE -->
+  <g>
+    <rect class="card" x="40" y="158" width="250" height="82" rx="12"/><rect x="40" y="170" width="4" height="58" rx="2" fill="#12a37f"/>
+    <text class="t bt" x="58" y="186">Status line · desktop app</text><text class="m bs" x="58" y="207">CLI: limits, context, cost · 30 s</text><text class="m bs" x="58" y="225">app: get_usage → usage_import</text>
+    <rect class="card" x="40" y="254" width="250" height="82" rx="12"/><rect x="40" y="266" width="4" height="58" rx="2" fill="#12a37f"/>
+    <text class="t bt" x="58" y="282">Usage hook · switch guard</text><text class="m bs" x="58" y="303">agents, skills, memory writes,</text><text class="m bs" x="58" y="321">blocked switches · silent</text>
+    <rect class="card" x="40" y="350" width="250" height="82" rx="12"/><rect x="40" y="362" width="4" height="58" rx="2" fill="#12a37f"/>
+    <text class="t bt" x="58" y="378">Task log · your rating</text><text class="m bs" x="58" y="399">level, model, quality 1–5, time;</text><text class="m bs" x="58" y="417">"good" / "bad" overrides Claude</text>
+    <rect class="card" x="40" y="446" width="250" height="82" rx="12"/><rect x="40" y="458" width="4" height="58" rx="2" fill="#0ea5b7"/>
+    <text class="t bt" x="58" y="474">Transcripts</text><text class="m bs" x="58" y="495">real tokens per model, read</text><text class="m bs" x="58" y="513">at report time for savings</text>
+  </g>
+  <path class="ln" d="M290,199 H310 M290,295 H310 M290,391 H310 M310,199 V391 M310,283 H326" stroke-width="2"/>
+  <path class="ah" d="M322,278 L330,283 L322,288 z"/>
+
+  <!-- RECORD -->
+  <g>
+    <rect class="card" x="330" y="158" width="250" height="250" rx="12"/>
+    <text class="t big" x="348" y="188">Ledger</text><text class="m mono" x="348" y="207">~/.claude/governor/ledger.db</text>
+    <rect class="chip" x="346" y="222" width="218" height="34" rx="8"/><text class="t ct" x="358" y="244"><tspan font-weight="700">snap</tspan> — budget snapshots</text>
+    <rect class="chip" x="346" y="264" width="218" height="34" rx="8"/><text class="t ct" x="358" y="286"><tspan font-weight="700">runs</tspan> — tasks, quality, time</text>
+    <rect class="chip" x="346" y="306" width="218" height="34" rx="8"/><text class="t ct" x="358" y="328"><tspan font-weight="700">usage_events</tspan> — agents, switches</text>
+    <rect class="chip" x="346" y="348" width="218" height="34" rx="8"/><text class="t ct" x="358" y="370"><tspan font-weight="700">corrections</tspan> — your pushback</text>
+
+    <rect class="card" x="330" y="424" width="250" height="104" rx="12"/>
+    <text class="t bt" x="348" y="452">state.json</text><text class="m bs" x="348" y="472">mode from windows, pace or $</text>
+    <rect x="348" y="488" width="64" height="24" rx="12" fill="#16a34a"/><text class="pl" x="380" y="504" text-anchor="middle">GREEN</text>
+    <rect x="420" y="488" width="64" height="24" rx="12" fill="#d97706"/><text class="pl" x="452" y="504" text-anchor="middle">AMBER</text>
+    <rect x="492" y="488" width="64" height="24" rx="12" fill="#dc2626"/><text class="pl" x="524" y="504" text-anchor="middle">RED</text>
+  </g>
+  <line class="ln" x1="582" y1="195" x2="616" y2="195" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- LEARN -->
+  <g>
+    <rect class="card" x="620" y="158" width="250" height="74" rx="12"/><rect x="620" y="170" width="4" height="50" rx="2" fill="#7c5cff"/>
+    <text class="t bt" x="638" y="186">Nightly job · 03:00 + at logon</text><text class="m bs" x="638" y="207">learns routes with SQL · 0 tokens</text>
+    <line class="ln" x1="745" y1="234" x2="745" y2="252" stroke-width="2" marker-end="url(#a)"/>
+
+    <rect class="card" x="620" y="256" width="250" height="164" rx="12"/><rect x="620" y="268" width="4" height="140" rx="2" fill="#7c5cff"/>
+    <text class="t bt" x="638" y="284">Quality-first rules</text>
+    <text class="rl" x="638" y="314" fill="#dc2626">▲</text><text class="t rl" x="656" y="314">Quality drops → move up</text>
+    <text class="m bs" x="656" y="333">at once, to a proven model</text>
+    <text class="rl" x="638" y="364" fill="#16a34a">▼</text><text class="t rl" x="656" y="364">Cheaper &amp; proven → down</text>
+    <text class="m bs" x="656" y="383">≥ 10 runs · ≥ 80 % ok · quality ≥ 4</text>
+    <text class="m bs" x="656" y="401">at most once a week</text>
+    <line class="ln" x1="745" y1="422" x2="745" y2="440" stroke-width="2" marker-end="url(#a)"/>
+
+    <rect class="card" x="620" y="444" width="250" height="84" rx="12"/><rect x="620" y="456" width="4" height="60" rx="2" fill="#7c5cff"/>
+    <text class="t bt" x="638" y="472">policy.json</text><text class="m bs" x="638" y="493">learned model &amp; effort</text><text class="m bs" x="638" y="511">per task type</text>
+  </g>
+
+  <!-- ACT -->
+  <g>
+    <rect class="card" x="910" y="158" width="250" height="82" rx="12"/><rect x="910" y="170" width="4" height="58" rx="2" fill="#e0861a"/>
+    <text class="t bt" x="928" y="186">Routing</text><text class="m bs" x="928" y="207">level 1–6 → model &amp; effort</text><text class="m bs" x="928" y="225">Haiku · Sonnet · Opus · Fable</text>
+    <rect class="card" x="910" y="254" width="250" height="82" rx="12"/><rect x="910" y="266" width="4" height="58" rx="2" fill="#e0861a"/>
+    <text class="t bt" x="928" y="282">Advice hook</text><text class="m bs" x="928" y="303">AMBER / RED: one-line nudge</text><text class="m bs" x="928" y="321">cold / large session: warns</text>
+    <rect class="card" x="910" y="350" width="250" height="82" rx="12"/><rect x="910" y="362" width="4" height="58" rx="2" fill="#e0861a"/>
+    <text class="t bt" x="928" y="378">Switch guard</text><text class="m bs" x="928" y="399">blocks a costly model switch</text><text class="m bs" x="928" y="417">while the cache is warm</text>
+    <rect class="card" x="910" y="446" width="250" height="82" rx="12"/><rect x="910" y="458" width="4" height="58" rx="2" fill="#e0861a"/>
+    <text class="t bt" x="928" y="474">Reports · savings</text><text class="m bs" x="928" y="495">with vs without the skill,</text><text class="m bs" x="928" y="513">every model · HTML / MD / JSON</text>
+  </g>
+  <!-- policy -> routing -->
+  <path d="M872,486 H886 V199 H906" fill="none" stroke="#7c5cff" stroke-width="2" marker-end="url(#av)"/>
+  <!-- budget mode -> advice & guard -->
+  <path d="M455,530 V552 H898 V295 H906 M898,391 H906" fill="none" stroke="#e0861a" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M902,290 L910,295 L902,300 z M902,386 L910,391 L902,396 z" fill="#e0861a"/>
+  <text x="676" y="546" font-size="12" font-weight="600" fill="#e0861a" text-anchor="middle">budget mode</text>
+
+  <!-- transcripts -> savings in reports (read at report time, not stored) -->
+  <path d="M290,500 H314 V576 H1146 V533" fill="none" stroke="#0ea5b7" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M1141,540 L1146,530 L1151,540 z" fill="#0ea5b7"/>
+  <text x="760" y="570" font-size="12" font-weight="600" fill="#0ea5b7" text-anchor="middle">token usage → savings estimate</text>
+  <!-- loop back -->
+  <path class="ln" d="M1035,530 V592 H165 V534" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#a)"/>
+  <text class="m" x="600" y="618" font-size="13" text-anchor="middle" font-style="italic">every finished task feeds the next decision</text>
+  <!-- bottom band: switches, prices, catalogue -->
+  <line class="ln" x1="40" y1="644" x2="1160" y2="644" stroke-width="1" stroke-dasharray="3 5"/>
+  <text class="m" x="40" y="672" font-size="12.5" font-weight="700" letter-spacing="1.6">AROUND THE LOOP</text>
+  <g>
+    <rect class="card" x="40" y="686" width="265" height="86" rx="12"/><rect x="40" y="698" width="4" height="62" rx="2" fill="#0ea5b7"/>
+    <text class="t bt" x="58" y="714">Feature switches</text>
+    <text class="m bs" x="58" y="735">turn off what costs tokens,</text>
+    <text class="m bs" x="58" y="753">network or disk</text>
+
+    <rect class="card" x="325" y="686" width="265" height="86" rx="12"/><rect x="325" y="698" width="4" height="62" rx="2" fill="#0ea5b7"/>
+    <text class="t bt" x="343" y="714">Model prices</text>
+    <text class="m bs" x="343" y="735">nightly check: new models</text>
+    <text class="m bs" x="343" y="753">and price changes</text>
+
+    <rect class="card" x="610" y="686" width="265" height="86" rx="12"/><rect x="610" y="698" width="4" height="62" rx="2" fill="#0ea5b7"/>
+    <text class="t bt" x="628" y="714">Skill catalogue</text>
+    <text class="m bs" x="628" y="735">50 verified skills; suggests,</text>
+    <text class="m bs" x="628" y="753">never installs</text>
+
+    <rect class="card" x="895" y="686" width="265" height="86" rx="12"/><rect x="895" y="698" width="4" height="62" rx="2" fill="#0ea5b7"/>
+    <text class="t bt" x="913" y="714">Privacy</text>
+    <text class="m bs" x="913" y="735">no prompts, project names</text>
+    <text class="m bs" x="913" y="753">or secrets are stored</text>
+  </g>
+</svg>

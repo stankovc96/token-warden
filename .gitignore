@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+*.db
+*.db-journal
+state.json
+policy.json
+lessons.jsonl
+report.html
+retro.log
+allow-switch
+.DS_Store
+# local data and exports: never commit (may hold personal data)
+config.json
+timers.json
+models_check.json
+last_nightly
+nightly.lock
+install.log
+no-auto-setup
+VERSION
+token-warden-*.csv
+Token Warden report.md
+*.bak-*
+*.corrupt-*
+governor/

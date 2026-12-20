@@ -1,0 +1,22 @@
+{
+  "name": "token-warden",
+  "version": "0.7.0",
+  "description": "Quality-first model/effort routing and usage-limit control for Claude Code: complexity-based routing, per-task statistics, a nightly learner, budget guards, reports and skill recommendations.",
+  "author": {
+    "name": "stankovc96"
+  },
+  "repository": "https://github.com/stankovc96/token-warden",
+  "keywords": [
+    "tokens",
+    "cost",
+    "usage-limits",
+    "model-routing",
+    "effort",
+    "statistics",
+    "subagents"
+  ],
+  "license": "MIT",
+  "skills": [
+    "./"
+  ]
+}
