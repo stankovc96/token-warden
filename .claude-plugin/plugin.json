@@ -1,6 +1,6 @@
 {
   "name": "token-warden",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Quality-first model/effort routing and usage-limit control for Claude Code: complexity-based routing, per-task statistics, a nightly learner, budget guards, reports and skill recommendations.",
   "author": {
     "name": "stankovc96"

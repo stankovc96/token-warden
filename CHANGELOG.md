@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.1 — 2026-12-20
+- The routing line always names the exact model version and effort, e.g. `Routing: level 5 (CAN timing) → main session, Opus 5.5 / high`. Before, it could say only "opus". If the effort can't be raised from the session, the line says what runs now and what to set.
+
 ## 0.7.0 — 2026-12-20
 Prepared for the first public release.
 - README: working clone URL, plugin install status corrected, contributing and security sections, independence notice.

@@ -38,7 +38,7 @@ The main session runs **Opus 5.5 at medium effort**. Before each non-trivial tas
 | 5 Hard | Unclear bug, concurrency, security, performance, cross-module design, firmware/protocol timing, many interacting constraints | main at **high**, or **architect** for a plan | opus / high (xhigh if high failed) |
 | 6 Hardest | Long agentic reasoning, deep algorithmic/mathematical work, or Opus high failed twice | **deep** | fable / high |
 
-- **Say it in one line first**, e.g. `Routing: level 1 → Explore (haiku/low)`.
+- **Say it in one line first, always with the exact model version and effort**: `Routing: level 1 → Explore, Haiku 5.5 / low` or `Routing: level 5 (CAN timing) → main session, Opus 5.5 / high`. Never only "opus". Name the effort that will really run: raise it first; if you can't, write `Opus 5.5 / medium now, high recommended: /effort high`.
 - **Unsure between two levels → the higher.** A failed cheap attempt costs more.
 - **Escalate one level** after a weak or failed result; never retry at the same level twice.
 - **Haiku never has the last word:** check what Explore/quick return (quote matches, edit compiles/tests). Judgement, design, security and final answers stay on Opus.

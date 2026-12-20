@@ -33,7 +33,7 @@ Your `settings.json` and `CLAUDE.md` are merged, never replaced, and backed up f
 
 **Use:**
 
-- **Work as usual.** Before each task Claude prints one line such as `Routing: level 4 → main session (opus/medium)`, then logs the result when it's done.
+- **Work as usual.** Before each task Claude prints one line such as `Routing: level 4 → main session, Opus 5.5 / medium`, then logs the result when it's done.
 - **Tell Claude when a result was good or bad.** Your rating outweighs its own score.
 - **Check your budget:** `/token-warden status`. It also shows the net savings of the last 7 days.
 - **See what's working:** `/token-warden report`, or open `~/.claude/governor/report.html`: savings with and without the skill, usage of every model, quality and speed.
@@ -58,7 +58,7 @@ Simple "use a cheaper model" rules save tokens but cost quality. Token Warden re
 
 | | |
 |---|---|
-| **Routes every task** | A 6-level complexity table maps each task to a model and effort. Claude states its choice in one line, e.g. `Routing: level 1 → Explore (haiku/low)`. |
+| **Routes every task** | A 6-level complexity table maps each task to a model and effort. Claude states its choice in one line, e.g. `Routing: level 1 → Explore, Haiku 5.5 / low`. |
 | **Works in parallel where it pays** | Independent calls go out together, which saves tokens and time. Parallel agents are limited to separate, large reads, with one writer per file: they save time, usually not tokens. |
 | **Protects quality** | When unsure, Claude takes the higher level. After a weak result, it goes one level up. Haiku never has the last word: Opus checks what it returns. |
 | **Logs every task** | Task type, level, model, effort, outcome, a 1–5 quality score and how long it took. Your own "good / bad" verdict overrides Claude's score. |
@@ -201,7 +201,7 @@ The installer adds these routing lines to `~/.claude/CLAUDE.md`, between `<!-- t
 # Model and effort routing (token-warden)
 - Main session: Opus 5.5, medium effort. Output quality comes first; never trade it for savings.
 - Goal: fewest tokens at maximum output quality; quality wins any conflict. Raise effort (high, then xhigh) only for a hard step and return to medium after; fast mode only for interactive work, switched on at session start (own cache, ~2x price); `/code-review ultra` only for large or risky changes.
-- Before each non-trivial task, load the token-warden skill, rate the task's complexity with its table and pick model and effort, and say the choice in one line (e.g. `Routing: level 1 → Explore (haiku/low)`): Haiku (Explore / quick subagents) only for mechanical work, Opus medium by default, Opus high for hard problems, Fable (deep subagent) only for the hardest. When unsure, take the higher level.
+- Before each non-trivial task, load the token-warden skill, rate the task's complexity with its table and pick model and effort, and say the choice in one line (e.g. `Routing: level 1 → Explore, Haiku 5.5 / low`): Haiku (Explore / quick subagents) only for mechanical work, Opus medium by default, Opus high for hard problems, Fable (deep subagent) only for the hardest. When unsure, take the higher level.
 - After each finished task, log it with `python ~/.claude/governor/task.py log ...` (see the skill); record my verdict with `task.py rate-last` when I say a result was good or bad.
 ```
 
@@ -269,7 +269,7 @@ Task types: `search, summary, extract, format, simple-edit, tests, implement, re
 
 | Where | What it shows | When |
 |---|---|---|
-| **The routing line in the chat** | Before each task Claude writes e.g. `Routing: level 1 → Explore (haiku/low)`: the level, where it runs, the model and the effort | Before every non-trivial task |
+| **The routing line in the chat** | Before each task Claude writes e.g. `Routing: level 1 → Explore, Haiku 5.5 / low`: the level, where it runs, the exact model version and the effort | Before every non-trivial task |
 | **The subagent call in the transcript** | When work goes to a subagent, the call shows its name (Explore, quick, builder, architect, deep). Each one has a fixed model and effort. | While it runs |
 | **The status line** | The main session's model, plus context, cache and budget | All the time (CLI; see Known limits) |
 | **`/token-warden status`** | The model and budget mode; in the desktop app also the plan, extra usage and per-model weekly windows from `get_usage` | Any time |
@@ -707,6 +707,6 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## Status
 
-Version 0.7.0, an early release: it works and is tested on Windows, Linux and macOS, but it has had little real-world use so far. See [CHANGELOG.md](CHANGELOG.md).
+Version 0.7.1, an early release: it works and is tested on Windows, Linux and macOS, but it has had little real-world use so far. See [CHANGELOG.md](CHANGELOG.md).
 
 Token Warden is an independent project. It is not affiliated with or endorsed by Anthropic.
