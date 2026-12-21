@@ -341,7 +341,7 @@ def text(d):
 
 SAVINGS_NOTE = ("Calculated by savings.py from your Claude Code transcripts (token usage per message and model), "
                 "the ledger and models.json list prices; a source without data shows \"not measured\". The comparison "
-                "prices the same tokens at Opus 5.5, so it assumes the same work would take as many tokens on Opus. "
+                "prices the same tokens at Opus 5.6, so it assumes the same work would take as many tokens on Opus. "
                 "\"Tokens\" are tokens Opus did not process; $ is list price incl. cache writes and re-reads, not your "
                 "bill. The skill's own overhead and too-cheap first attempts are subtracted.")
 USAGE_HEAD = ["Model", "Main-session tokens", "Subagent tokens", "List-price $", "Tasks logged", "Avg quality",

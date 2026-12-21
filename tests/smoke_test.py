@@ -37,7 +37,7 @@ def check(name, cond, detail=""):
 
 def status_input(five, ctx, warm=True):
     now = int(time.time())
-    return json.dumps({"session_id": "t", "model": {"id": "claude-opus-5-5", "display_name": "Opus"},
+    return json.dumps({"session_id": "t", "model": {"id": "claude-opus-5-6", "display_name": "Opus"},
                        "context_window": {"total_input_tokens": ctx},
                        "rate_limits": {"five_hour": {"used_percentage": five, "resets_at": now + 3600},
                                        "seven_day": {"used_percentage": 20, "resets_at": now + 400000}},
@@ -67,7 +67,7 @@ def run3(script, *args, stdin=None, env=None):
     return p.returncode, p.stdout + p.stderr
 
 
-def reply(ctx, ago, ttl="1h", side=False, model="claude-opus-5-5"):
+def reply(ctx, ago, ttl="1h", side=False, model="claude-opus-5-6"):
     return json.dumps({"type": "assistant", "isSidechain": side, "timestamp": iso(ago), "message": {
         "id": f"msg_{ctx}_{ago}", "model": model, "role": "assistant", "content": [{"type": "text", "text": "secret words"}],
         "usage": {"input_tokens": 10, "cache_read_input_tokens": ctx - 1010, "cache_creation_input_tokens": 1000,
@@ -192,8 +192,16 @@ def core():
     shutil.copy(SCRIPTS / "ledger.py", GOV / "ledger.py")
     new_model = json.loads(status_input(10, 1000)); new_model["model"]["id"] = "claude-nova-1"
     run("statusline.py", stdin=json.dumps(new_model))
+    previous = ("claude-opus-5-5", "claude-sonnet-5-5")
+    for mid in previous:
+        old_model = json.loads(status_input(10, 1000)); old_model["model"]["id"] = mid
+        run("statusline.py", stdin=json.dumps(old_model))
     p = subprocess.run([sys.executable, str(GOV / "models.py"), "check"], env=ENV, capture_output=True, text=True, encoding="utf-8")
     check("models check flags an unknown model id from your sessions", "claude-nova-1" in p.stdout, p.stdout + p.stderr)
+    con = sqlite3.connect(GOV / "ledger.db")
+    seen = {r[0] for r in con.execute("select distinct model from snap")}; con.close()
+    check("models check still knows the previous Opus and Sonnet versions",
+          all(mid in seen and mid not in p.stdout for mid in previous), f"{seen} {p.stdout}")
     shutil.copy(SCRIPTS / "report.py", GOV / "report.py")
     shutil.copy(SCRIPTS / "savings.py", GOV / "savings.py")
     shutil.copy(SCRIPTS / "overhead.py", GOV / "overhead.py")
@@ -607,7 +615,7 @@ def budget():
     con.execute("insert into snap(ts,session,cost_usd) values(?,?,?)", (int(time.time()) - 60, "bNow", 8))
     con.commit(); con.close()
     run("config.py", "set", "budget_usd", f"{(spent0 + 8) / 0.8:.4f}")
-    api_in = json.dumps({"session_id": "k", "model": {"id": "claude-opus-5-5", "display_name": "Opus"},
+    api_in = json.dumps({"session_id": "k", "model": {"id": "claude-opus-5-6", "display_name": "Opus"},
                          "context_window": {"total_input_tokens": 80_000}, "cost": {"total_cost_usd": 0},
                          "prompt_cache": {"hit_ratio": 0.5, "warm": False}})
     rc, out = run("statusline.py", stdin=api_in)
@@ -668,17 +676,17 @@ def savings():
     proj = H2 / ".claude" / "projects" / "p"
     (proj / "s1" / "subagents").mkdir(parents=True)
     (proj / "s1.jsonl").write_text("\n".join([
-        asst("m1", t0, "claude-opus-5-5", dict(opus_u, cache_read_input_tokens=0, cache_creation_input_tokens=1000,
+        asst("m1", t0, "claude-opus-5-6", dict(opus_u, cache_read_input_tokens=0, cache_creation_input_tokens=1000,
                                                 cache_creation={"ephemeral_1h_input_tokens": 1000, "ephemeral_5m_input_tokens": 0})),
-        asst("m1", t0, "claude-opus-5-5", opus_u),  # the same message again (one line per content block)
-        asst("m2", t0 + 10, "claude-opus-5-5", opus_u, [{"type": "tool_use", "id": "tu1", "name": "Skill",
+        asst("m1", t0, "claude-opus-5-6", opus_u),  # the same message again (one line per content block)
+        asst("m2", t0 + 10, "claude-opus-5-6", opus_u, [{"type": "tool_use", "id": "tu1", "name": "Skill",
                                                          "input": {"skill": "token-warden"}}]),
-        asst("m3", t0 + 20, "claude-opus-5-5", opus_u, [{"type": "tool_use", "id": "tu2", "name": "Bash", "input": {"command": cmd}}]),
+        asst("m3", t0 + 20, "claude-opus-5-6", opus_u, [{"type": "tool_use", "id": "tu2", "name": "Bash", "input": {"command": cmd}}]),
         json.dumps({"type": "user", "timestamp": iso(t0 + 21), "message": {"role": "user", "content": [
             {"type": "tool_result", "tool_use_id": "tu2", "content": "ok"}]}}),
-        asst("m4", t0 + 300, "claude-opus-5-5", opus_u), asst("m5", t0 + 400, "claude-opus-5-5", opus_u),
+        asst("m4", t0 + 300, "claude-opus-5-6", opus_u), asst("m5", t0 + 400, "claude-opus-5-6", opus_u),
         json.dumps({"type": "system", "subtype": "compact_boundary", "timestamp": iso(t0 + 450)}),
-        asst("m6", t0 + 500, "claude-opus-5-5", opus_u)]) + "\n", encoding="utf-8")
+        asst("m6", t0 + 500, "claude-opus-5-6", opus_u)]) + "\n", encoding="utf-8")
     sub = proj / "s1" / "subagents"
     for name, typ in (("agent-a", "Explore"), ("agent-b", "web-fetch")):
         (sub / f"{name}.meta.json").write_text(json.dumps({"agentType": typ, "model": "claude-haiku-5-5"}), encoding="utf-8")

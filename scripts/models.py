@@ -65,7 +65,8 @@ def cmd_list(a):
 def cmd_check(a):
     cat = load()
     res = dict(ts=int(time.time()), unknown_ids=[], new_names=[], price_changes=[], fetched=False, error=None)
-    prefixes = [m["id_prefix"] for m in cat["models"].values()]
+    # earlier versions of an alias stay known: old sessions keep their model id
+    prefixes = [v["id_prefix"] for m in cat["models"].values() for v in (m, *m.get("history", [])) if v.get("id_prefix")]
     try:
         con = db()
         for (mid,) in con.execute("select distinct model from snap where model is not null"):
@@ -117,7 +118,7 @@ def cmd_set(a):
             sys.exit("new alias: give --name, --id-prefix, --input and --output")
         m = cat["models"][a.alias] = dict(name=a.name, id_prefix=a.id_prefix, history=[])
     else:
-        m.setdefault("history", []).append(dict(until=today, **{k: m[k] for k in ["name", *PRICE_KEYS] if k in m}))
+        m.setdefault("history", []).append(dict(until=today, **{k: m[k] for k in ["name", "id_prefix", *PRICE_KEYS] if k in m}))
     for key in PRICE_KEYS:
         v = getattr(a, key)
         if v is not None:

@@ -33,7 +33,7 @@ Your `settings.json` and `CLAUDE.md` are merged, never replaced, and backed up f
 
 **Use:**
 
-- **Work as usual.** Before each task Claude prints one line such as `Routing: level 4 → main session, Opus 5.5 / medium`, then logs the result when it's done.
+- **Work as usual.** Before each task Claude prints one line such as `Routing: level 4 → main session, Opus 5.6 / medium`, then logs the result when it's done.
 - **Tell Claude when a result was good or bad.** Your rating outweighs its own score.
 - **Check your budget:** `/token-warden status`. It also shows the net savings of the last 7 days.
 - **See what's working:** `/token-warden report`, or open `~/.claude/governor/report.html`: savings with and without the skill, usage of every model, quality and speed.
@@ -95,7 +95,7 @@ Simple "use a cheaper model" rules save tokens but cost quality. Token Warden re
 
 Prices are list prices per token, relative to Haiku 5.5 with prompts under 100K tokens. Above 100K tokens, Haiku's price rises 5×, so Haiku work is kept small. Thinking tokens are billed as output, so higher effort costs more.
 
-The main session's model is chosen once, at the start. Effort can change mid-session without breaking the cache on the 5.5 models, so level 5 raises the effort and then lowers it again.
+The main session's model is chosen once, at the start. Effort can change mid-session without breaking the cache on Opus 5.5 and later, so level 5 raises the effort and then lowers it again.
 
 ### 2. The control loop
 
@@ -170,6 +170,8 @@ The plugin brings the skill. The first time a session starts after you install i
 
 The plugin install was tested end to end with Claude Code 2.1.351 on Windows. If the status line doesn't appear after the restart, run `install.py` as above.
 
+Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or later. Run `claude update` if yours is older.
+
 ### Options
 
 | Option | Effect |
@@ -199,7 +201,7 @@ The installer adds these routing lines to `~/.claude/CLAUDE.md`, between `<!-- t
 
 ```markdown
 # Model and effort routing (token-warden)
-- Main session: Opus 5.5, medium effort. Output quality comes first; never trade it for savings.
+- Main session: Opus 5.6, medium effort. Output quality comes first; never trade it for savings.
 - Goal: fewest tokens at maximum output quality; quality wins any conflict. Raise effort (high, then xhigh) only for a hard step and return to medium after; fast mode only for interactive work, switched on at session start (own cache, ~2x price); `/code-review ultra` only for large or risky changes.
 - Before each non-trivial task, load the token-warden skill, rate the task's complexity with its table and pick model and effort, and say the choice in one line (e.g. `Routing: level 1 → Explore, Haiku 5.5 / low`): Haiku (Explore / quick subagents) only for mechanical work, Opus medium by default, Opus high for hard problems, Fable (deep subagent) only for the hardest. When unsure, take the higher level.
 - After each finished task, log it with `python ~/.claude/governor/task.py log ...` (see the skill); record my verdict with `task.py rate-last` when I say a result was good or bad.
@@ -298,7 +300,7 @@ The page supports light and dark mode.
 ### Savings: with and without the skill
 
 `savings.py` (also `status`, one line, and every report format, incl. `--json`) compares what the skill
-changed with the same work on Opus 5.5 at medium, the default without the skill. Every number is calculated
+changed with the same work on Opus 5.6 at medium, the default without the skill. Every number is calculated
 in Python from data on your machine; a source with no data shows **not measured**, never a guess.
 
 | Source | Data it uses | Calculation |
@@ -481,7 +483,7 @@ The goal is **the best output for the fewest tokens**. Effort, fast mode and dee
 
 ### Effort: low · medium · high · xhigh · max
 
-Effort sets how much the model thinks before it answers. Thinking tokens are billed as **output** tokens, the expensive kind, and higher effort is slower. On the 5.5 models, changing effort does **not** break the prompt cache, so you can raise it for one hard step and lower it again.
+Effort sets how much the model thinks before it answers. Thinking tokens are billed as **output** tokens, the expensive kind, and higher effort is slower. On Opus 5.5 and later, changing effort does **not** break the prompt cache, so you can raise it for one hard step and lower it again.
 
 | Effort | Use it for | Don't use it for |
 |---|---|---|
@@ -501,6 +503,8 @@ To change it yourself, type `/effort high` and later `/effort medium`.
 ### Fast mode
 
 Fast mode is the same model with faster output, at about **2× the price** (Opus 5.5: $8 / $40 per million tokens instead of $4 / $20). The quality is the same.
+
+**Not on Opus 5.6 yet:** on a subscription or API key, fast mode isn't generally available for Opus 5.6 (checked 2026-12-21). With fast mode on, new sessions start on Opus 5.5. If you pick Opus 5.6 yourself, it runs at standard speed even though `/fast` shows ON. For fast mode, run `/model claude-opus-5-5` at the start of a session.
 
 | Worth it | Not worth it |
 |---|---|
@@ -707,6 +711,6 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## Status
 
-Version 0.7.1, an early release: it works and is tested on Windows, Linux and macOS, but it has had little real-world use so far. See [CHANGELOG.md](CHANGELOG.md).
+Version 0.7.2, an early release: it works and is tested on Windows, Linux and macOS, but it has had little real-world use so far. See [CHANGELOG.md](CHANGELOG.md).
 
 Token Warden is an independent project. It is not affiliated with or endorsed by Anthropic.

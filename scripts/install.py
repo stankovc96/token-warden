@@ -50,9 +50,9 @@ SCRIPTS = ["ledger.py", "statusline.py", "usage_import.py", "status.py", "advice
            "filter_test_output.py", "dispatch.py", "retro.py", "task.py", "track_usage.py", "report.py", "savings.py", "session_ctx.py", "overhead.py", "models.py", "config.py", "nightly.py", "recommend.py", "catchup.py", "compact-focus.txt"]
 CLAUDE_MD_LINES = """\
 # Model and effort routing (token-warden)
-- Main session: Opus 5.5, medium effort. Output quality comes first; never trade it for savings.
+- Main session: Opus 5.6, medium effort. Output quality comes first; never trade it for savings.
 - Goal: fewest tokens at maximum output quality; quality wins any conflict. Raise effort (high, then xhigh) only for a hard step and return to medium after; fast mode only for interactive work, switched on at session start (own cache, ~2x price); `/code-review ultra` only for large or risky changes.
-- Before each non-trivial task, rate its complexity with the token-warden skill's table, pick model and effort, and say the choice in one line with the exact model version and effort (e.g. `Routing: level 5 → main session, Opus 5.5 / high`): Haiku (Explore / quick subagents) only for mechanical work, Opus medium by default, Opus high for hard problems, Fable (deep subagent) only for the hardest. When unsure, take the higher level.
+- Before each non-trivial task, rate its complexity with the token-warden skill's table, pick model and effort, and say the choice in one line with the exact model version and effort (e.g. `Routing: level 5 → main session, Opus 5.6 / high`): Haiku (Explore / quick subagents) only for mechanical work, Opus medium by default, Opus high for hard problems, Fable (deep subagent) only for the hardest. When unsure, take the higher level.
 - After each finished task, log it with `python ~/.claude/governor/task.py log ...` (see the skill); record my verdict with `task.py rate-last` when I say a result was good or bad."""
 
 

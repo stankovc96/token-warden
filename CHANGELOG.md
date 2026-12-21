@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.2 — 2026-12-21
+- The main session is now Opus 5.6: routing table, routing line, CLAUDE.md block, price catalogue, savings baseline and docs. `builder` (alias `sonnet`) now means Sonnet 5.6. List prices are the same as the 5.5 versions. Needs Claude Code 2.1.354 or later.
+- `models.py check` still knows the previous version of a model, so older Opus 5.5 and Sonnet 5.5 sessions aren't reported as an unknown model. `models.py set` now keeps the old model id in the history.
+- Fast mode docs: it isn't generally available on Opus 5.6; with fast mode on, Claude Code starts new sessions on Opus 5.5.
+
 ## 0.7.1 — 2026-12-20
 - The routing line always names the exact model version and effort, e.g. `Routing: level 5 (CAN timing) → main session, Opus 5.5 / high`. Before, it could say only "opus". If the effort can't be raised from the session, the line says what runs now and what to set.
 

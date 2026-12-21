@@ -14,7 +14,7 @@ SKILL.md holds what every task needs. Load this file when one of these situation
 ## Model and effort details
 
 - Keep Haiku requests under 100K tokens (above that its price rises 5×): give it a narrow question, split big reads.
-- **Main-session effort:** changing effort does not break the cache on 5.5 models. For level 5 raise it, and lower it back to medium when the hard part is done. If a tool to set session effort is available (e.g. `set_session_effort`), use it; otherwise tell the user in one line to run `/effort high` (or `/effort medium`).
+- **Main-session effort:** changing effort does not break the cache on Opus/Sonnet 5.5 and later, Haiku 5.5 and Fable 5.1 and later. For level 5 raise it, and lower it back to medium when the hard part is done. If a tool to set session effort is available (e.g. `set_session_effort`), use it; otherwise tell the user in one line to run `/effort high` (or `/effort medium`).
 - **Fable** costs 2× Opus. On Max it can use at most half of the weekly limit; on Pro it is billed from usage credits.
 - In AMBER/RED, push only levels 1–2 to Haiku more eagerly. Do not downgrade levels 3–6: finish carefully or suggest waiting for the reset.
 - Queueable batch work (doc passes, test writing, log triage, mechanical refactors) can go to the **Dispatcher** (`claude -p` cost ladder), off-peak. See [operations.md](operations.md).
