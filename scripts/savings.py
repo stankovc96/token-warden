@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Savings of Token Warden against a baseline of "everything on Opus 5.5 at medium" (what you would run
+"""Savings of Token Warden against a baseline of "everything on Opus 5.6 at medium" (what you would run
 without the skill), calculated in Python from data on this machine only. 0 tokens.
 
   savings.py              short text summary, last 7 days

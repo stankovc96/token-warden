@@ -7,8 +7,8 @@ Source: "Claude Code token-control orchestrator: analysis and design" (Dec 17, 2
 | Model (alias) | Input | Output | Cache read | Cache write 5 min / 1 h | vs Haiku | Fits |
 |---|---|---|---|---|---|---|
 | Fable 5.2 (`fable`) | 8 | 40 | 0.20 | 10 / 16 | 80x | Hardest reasoning, long agentic runs |
-| Opus 5.5 (`opus`) | 4 | 20 | 0.20 | 5 / 8 | 40x | Planning, architecture, hard bugs |
-| Sonnet 5.5 (`sonnet`) | 2 | 10 | 0.10 | 2.50 / 4 | 20x | Well-scoped coding, executing a plan |
+| Opus 5.6 (`opus`) | 4 | 20 | 0.20 | 5 / 8 | 40x | Planning, architecture, hard bugs |
+| Sonnet 5.6 (`sonnet`) | 2 | 10 | 0.10 | 2.50 / 4 | 20x | Well-scoped coding, executing a plan |
 | Haiku 5.5 (`haiku`), prompt ≤ 100K | 0.10 | 0.50 | 0.01 | 0.125 / 0.20 | 1x | Search, reading, extraction, classification |
 | Haiku 5.5, prompt > 100K | 0.50 | 2.50 | 0.05 | 0.625 / 1 | 5x | Avoid: compact or split instead |
 
@@ -16,7 +16,8 @@ Source: "Claude Code token-control orchestrator: analysis and design" (Dec 17, 2
 - Thinking tokens bill as output.
 - Claude 4.7+ tokenizer produces ~30% more tokens for the same text.
 - Batch API is 50% off but not available inside Claude Code (dispatcher on an API key only).
-- Fast mode (Opus 5.5: $8 / $40) starts a separate cache.
+- Fast mode (Opus 5.5: $8 / $40) starts a separate cache. Not generally available on Opus 5.6 (checked 2026-12-21): with fast mode on, new sessions start on Opus 5.5, and a session set to 5.6 runs at standard speed.
+- Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or later (Enterprise defaults to Opus 5.5). Same prices as the 5.5 versions, default effort medium. On Opus, an effort level is not the same amount of thinking on 5.5 and 5.6.
 
 ## Subscription limits
 
@@ -41,7 +42,7 @@ system prompt 4,200 · project CLAUDE.md 1,800 · user CLAUDE.md 320 · auto mem
 
 - Layers: system+tools → project context → conversation. Exact-prefix match; a change re-processes everything after it.
 - Breaks: model switch, effort change on older models, fast mode toggle, up-front MCP add/remove, denying a whole tool with tool search off, compaction, dropping old images, upgrading Claude Code.
-- Keeps: file edits, CLAUDE.md edits (not reloaded until /clear or /compact), permission mode, output style, skills, /recap, /rewind, subagents. Effort changes keep the cache on Fable 5.1+, Opus/Sonnet/Haiku 5.5.
+- Keeps: file edits, CLAUDE.md edits (not reloaded until /clear or /compact), permission mode, output style, skills, /recap, /rewind, subagents. Effort changes keep the cache on Fable 5.1+, Opus 5.5+, Sonnet 5.5+, Haiku 5.5.
 - TTL: subscription main conversation 1 h; subagents, compaction, side requests 5 min; API key: all 5 min. Settings `promptCacheTtl`, `subagentPromptCacheTtl`.
 - Switch cost example: 300K context on Opus — cached turn ≈ $0.06 input; switch rebuild ≈ $2.40 (1 h) or $1.50 (5 min).
 
